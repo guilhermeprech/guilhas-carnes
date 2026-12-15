@@ -10,7 +10,7 @@ import { ShowcaseGrid } from "../catalog-browser";
 import { cutLabel } from "@/lib/cuts";
 import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
 import { formatBRL, formatWeight } from "@/lib/format";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
 type Params = { slug: string };
@@ -24,8 +24,8 @@ export function generateStaticParams(): Params[] {
 function describe(p: Product) {
   if (p.description) return p.description;
   const base = `${p.name}${p.brand ? ` ${p.brand}` : ""}`;
-  if (p.saleType === "unit") return `${base} por ${formatBRL(p.priceCents)} a unidade. Peça pelo WhatsApp no ${site.name}, em ${site.city}.`;
-  return `${base}: ${formatBRL(p.pricePerKgCents)}/kg, peça média de ${formatWeight(p.avgWeightGrams)}. Peça pelo WhatsApp no ${site.name}, em ${site.city}.`;
+  if (p.saleType === "unit") return `${base} por ${formatBRL(p.priceCents)} a unidade. Preço ilustrativo.`;
+  return `${base}: ${formatBRL(p.pricePerKgCents)}/kg, peça média de ${formatWeight(p.avgWeightGrams)}. Preço ilustrativo.`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -42,39 +42,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: `${p.name} | ${site.name}`,
       description: describe(p),
       ...(p.image ? { images: [{ url: p.image, alt: p.name }] } : {}),
-    },
-  };
-}
-
-function jsonLd(p: Product) {
-  const offer =
-    p.saleType === "unit"
-      ? { price: (p.priceCents / 100).toFixed(2) }
-      : {
-          price: (p.pricePerKgCents / 100).toFixed(2),
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: (p.pricePerKgCents / 100).toFixed(2),
-            priceCurrency: "BRL",
-            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "KGM" },
-          },
-        };
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    description: describe(p),
-    category: [p.category, p.subcategory].filter(Boolean).join(" > "),
-    ...(p.image ? { image: `${site.url}${p.image}` } : {}),
-    ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
-    sku: p.id,
-    url: `${site.url}/produtos/${p.slug}`,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "BRL",
-      availability: p.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: site.name },
-      ...offer,
     },
   };
 }
@@ -100,10 +67,6 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="bg-ink text-paper">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, "\\u003c") }}
-      />
 
       <div className="wrap pb-16 pt-6 md:pb-24 md:pt-10">
         <nav aria-label="Você está em" className="text-sm text-paper/50">
@@ -128,6 +91,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 alt={p.name}
                 fill
                 priority
+                quality={92}
                 sizes="(min-width: 768px) 58vw, 100vw"
                 className={`object-cover ${p.available ? "" : "grayscale opacity-50"}`}
               />
@@ -170,20 +134,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <div className="mt-2 space-y-3 text-sm leading-relaxed text-paper/55">
               {p.saleType === "weight" && (
                 <p>
-                  Vendido por peso: cada peça pesa diferente, então o valor final é calculado pelo peso real e confirmado no
-                  WhatsApp antes do pagamento.
+                  Estimativa por peça com base no peso médio.
                 </p>
               )}
               <p>
-                Entrega em {site.city} por {formatBRL(site.deliveryFeeCents)} ou retirada a combinar.{" "}
-                <a
-                  href={whatsappLink(`Olá! Tenho uma dúvida sobre ${p.name}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline text-paper"
-                >
-                  Tirar dúvida no WhatsApp
-                </a>
+                Produto demonstrativo. Nenhuma compra real será realizada.
               </p>
             </div>
           </div>

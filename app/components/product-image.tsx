@@ -24,6 +24,7 @@ export function ProductImage({
           src={src}
           alt={alt}
           fill
+          quality={92}
           sizes={sizes}
           priority={priority}
           className={`object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03] ${muted ? "grayscale opacity-60" : ""}`}

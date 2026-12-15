@@ -1,28 +1,12 @@
-// Configuração comercial central. Altere aqui — nada disso deve ficar espalhado pelo código.
 export const site = {
   name: "Guilhas Carnes & Assados",
   shortName: "Guilhas",
-  url: "https://guilhascarnes.com.br",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   description:
-    "Açougue online em Caxias do Sul. Cortes bovinos, suínos e itens para churrasco, com pedido finalizado pelo WhatsApp.",
-
-  // WhatsApp do estabelecimento (somente números, com DDI + DDD)
-  whatsappPhone: "5554999320907",
-  instagram: "https://instagram.com/guilhascarnes",
-  instagramHandle: "@guilhascarnes",
+    "Demonstração de açougue online. Explore os cortes e simule um pedido sem cobrança.",
 
   city: "Caxias do Sul",
   state: "RS",
 
-  // Regras do pedido (valores em centavos)
-  deliveryFeeCents: 1500,
-  pickupText: "Retirada a combinar",
-  paymentText: "Pix, após a confirmação no WhatsApp",
-
   credit: { label: "G9 CODE", url: "https://g9code.com.br" },
 } as const;
-
-export function whatsappLink(text?: string) {
-  const base = `https://wa.me/${site.whatsappPhone}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
-}

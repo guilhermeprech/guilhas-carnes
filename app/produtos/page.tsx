@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CatalogBrowser, ShowcaseGrid } from "./catalog-browser";
 import { getAllProducts, getCategories } from "@/lib/products";
-import { formatBRL } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cortes e produtos",
-  description: `Catálogo completo de carnes do ${site.name}: cortes bovinos para churrasco e dia a dia, suínos e carvão, com preço por quilo. Entrega em ${site.city}.`,
+  description: `Catálogo completo de carnes do ${site.name}: cortes bovinos para churrasco e dia a dia, suínos e carvão, com preço por quilo. Catálogo demonstrativo.`,
   alternates: { canonical: "/produtos" },
   openGraph: { url: "/produtos", title: `Cortes e produtos | ${site.name}` },
 };
@@ -27,8 +26,7 @@ export default function ProdutosPage() {
         <header className="flex flex-col gap-4 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:pb-12 md:pt-16">
           <h1 className="font-display text-[clamp(3.25rem,10vw,7rem)] leading-[0.85]">Cortes</h1>
           <p className="max-w-sm text-paper/60 leading-relaxed">
-            Preço por quilo e estimativa por peça. O valor final sai pelo peso real e é confirmado no WhatsApp. Entrega em{" "}
-            {site.city} por {formatBRL(site.deliveryFeeCents)}.
+            Preços ilustrativos por quilo ou unidade. O valor de cada peça é estimado pelo peso médio.
           </p>
         </header>
 

@@ -68,7 +68,7 @@ export function ProductPurchase({ id, name, available }: { id: string; name: str
   if (!available) {
     return (
       <p className="border border-line-dark px-5 py-4 text-paper/70">
-        Indisponível no momento. Fale com a gente no WhatsApp para saber quando volta.
+        Indisponível no momento.
       </p>
     );
   }
