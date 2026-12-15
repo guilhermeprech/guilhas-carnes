@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "../cart-context";
 import { Brand } from "./brand";
-import { BagIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "./icons";
-import { site, whatsappLink } from "@/lib/site";
+import { BagIcon, CloseIcon, MenuIcon } from "./icons";
+import { site } from "@/lib/site";
 
 type NavCategory = { name: string; slug: string; count: number };
 
@@ -55,7 +55,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
         className={[
           "fixed inset-x-0 top-0 z-50 h-[var(--header-h)] transition-[background-color,border-color,color] duration-300",
           overHero
-            ? "bg-transparent border-b border-transparent text-paper"
+            ? "bg-ink border-b border-transparent text-paper"
             : open
               ? "bg-char border-b border-line-dark text-paper"
               : dark
@@ -77,14 +77,6 @@ export function Header({ categories }: { categories: NavCategory[] }) {
             <Link href="/#como-pedir" className="py-2 opacity-75 transition-opacity hover:opacity-100">
               Como pedir
             </Link>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2 opacity-75 transition-opacity hover:opacity-100"
-            >
-              WhatsApp
-            </a>
           </nav>
 
           <div className="flex items-center gap-1 md:gap-2">
@@ -163,15 +155,6 @@ export function Header({ categories }: { categories: NavCategory[] }) {
           </ul>
 
           <div className="mt-auto pt-10 space-y-3">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={open ? 0 : -1}
-              className="btn btn-light w-full"
-            >
-              <WhatsAppIcon /> Falar no WhatsApp
-            </a>
             <p className="text-center text-sm text-paper/50">
               {site.city} – {site.state}
             </p>

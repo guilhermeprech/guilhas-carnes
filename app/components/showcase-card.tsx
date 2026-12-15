@@ -45,6 +45,7 @@ export function ShowcaseCard({
           alt=""
           fill
           priority={priority}
+          quality={92}
           sizes={large ? "(min-width: 1280px) 50vw, (min-width: 768px) 33vw, 100vw" : "(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"}
           className={`-z-10 object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.04] ${p.available ? "" : "grayscale opacity-50"}`}
         />

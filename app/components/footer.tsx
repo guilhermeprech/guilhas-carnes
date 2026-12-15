@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Brand } from "./brand";
-import { formatBRL } from "@/lib/format";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 import type { Category } from "@/lib/types";
 
 export function Footer({ categories }: { categories: Category[] }) {
@@ -12,7 +11,7 @@ export function Footer({ categories }: { categories: Category[] }) {
         <div className="md:col-span-5">
           <Brand tone="light" />
           <p className="mt-6 max-w-sm text-paper/65 leading-relaxed">
-            Teu açougue de confiança na palma da mão. Carnes selecionadas e atendimento direto no WhatsApp.
+            Explore os cortes e simule um pedido no açougue virtual.
           </p>
         </div>
 
@@ -35,22 +34,9 @@ export function Footer({ categories }: { categories: Category[] }) {
         </div>
 
         <div className="md:col-span-4">
-          <h2 className="text-sm text-paper/45">Pedidos</h2>
+          <h2 className="text-sm text-paper/45">Demonstração</h2>
           <ul className="mt-4 space-y-2.5 text-paper/85">
-            <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-paper transition-colors">
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-paper transition-colors">
-                Instagram {site.instagramHandle}
-              </a>
-            </li>
-            <li className="text-paper/60">
-              Entrega em {site.city}: {formatBRL(site.deliveryFeeCents)}
-            </li>
-            <li className="text-paper/60">{site.pickupText}</li>
+            <li>Projeto de portfólio. Nenhuma venda real é realizada.</li>
           </ul>
         </div>
       </div>

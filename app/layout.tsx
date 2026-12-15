@@ -10,8 +10,9 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  robots: { index: false, follow: false },
   title: {
-    default: `${site.name} — açougue online em ${site.city}`,
+    default: `${site.name} — demo de açougue online`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider catalog={catalog}>
           <Header categories={categories.map(({ name, slug, count }) => ({ name, slug, count }))} />
           <main id="conteudo" className="flex-1 pt-[var(--header-h)]">
+            <p className="relative z-10 bg-ink py-2 text-center text-[10px] uppercase tracking-widest text-paper">Demo de portfólio · Sem vendas reais</p>
             {children}
           </main>
           <Footer categories={categories} />

@@ -4,10 +4,7 @@ import hero from "@/public/images/hero.webp";
 import { CutMap } from "./components/cut-map";
 import { ShowcaseGrid } from "./produtos/catalog-browser";
 import { CUTS } from "@/lib/cuts";
-import { WhatsAppIcon } from "./components/icons";
 import { getAllProducts, getCategories, getFeaturedProducts } from "@/lib/products";
-import { formatBRL } from "@/lib/format";
-import { site, whatsappLink } from "@/lib/site";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -19,12 +16,12 @@ const steps = [
     text: "Escolha os cortes e as quantidades, com preço por quilo e estimativa por peça.",
   },
   {
-    title: "Envie pelo WhatsApp",
-    text: "Informe nome e endereço. A mensagem sai pronta para o nosso WhatsApp.",
+    title: "Revise o carrinho",
+    text: "Confira as quantidades e o subtotal estimado.",
   },
   {
-    title: "Confirme e pague",
-    text: "Confirmamos o peso real e o valor final. Pagamento por Pix, depois da confirmação.",
+    title: "Conclua a simulação",
+    text: "Veja a confirmação na tela, sem cadastro nem pagamento.",
   },
 ];
 
@@ -36,27 +33,16 @@ export default function HomePage() {
   const others = getCategories().filter((c) => getAllProducts().some((p) => p.categorySlug === c.slug && !p.cut && c.slug !== "bovinos"));
   const total = getAllProducts().length;
 
-  const storeLd = {
-    "@context": "https://schema.org",
-    "@type": "ButcherShop",
-    name: site.name,
-    url: site.url,
-    image: `${site.url}/images/og-image.jpg`,
-    telephone: `+${site.whatsappPhone}`,
-    address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.state, addressCountry: "BR" },
-    sameAs: [site.instagram],
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeLd) }} />
 
       {/* ── Hero ───────────────────────────────────────────── */}
-      <section className="relative -mt-[var(--header-h)] overflow-hidden bg-ink text-paper">
-        <div className="relative md:grid md:min-h-[min(100svh,58rem)] md:grid-cols-12">
+      <section className="relative overflow-hidden bg-ink text-paper">
+        <div className="relative md:grid md:min-h-[min(100svh_-_var(--header-h)_-_2rem,58rem)] md:grid-cols-12">
           <div className="absolute inset-0 md:relative md:order-2 md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
             <Image
               src={hero}
+              quality={92}
               alt="Tomahawk assado segurado por uma mão de luva preta, sobre tábua com sal grosso"
               fill
               priority
@@ -68,13 +54,13 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink/20 md:to-transparent" />
           </div>
 
-          <div className="relative flex min-h-[min(100svh,46rem)] flex-col justify-end px-5 pb-12 pt-[calc(var(--header-h)+4rem)] md:order-1 md:col-span-6 md:col-start-1 md:row-start-1 md:min-h-0 md:justify-center md:pb-20 md:pl-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] md:pr-0">
+          <div className="relative flex min-h-[min(100svh_-_var(--header-h)_-_2rem,46rem)] flex-col justify-end px-5 pb-12 pt-16 md:order-1 md:col-span-6 md:col-start-1 md:row-start-1 md:min-h-0 md:justify-center md:pb-20 md:pl-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] md:pr-0">
             <div className="max-w-[34rem]">
               <h1 className="font-display text-[clamp(3rem,11vw,6.25rem)] leading-[0.92] tracking-[-0.02em]">
                 Carnes de qualidade pro teu churrasco.
               </h1>
               <p className="mt-6 max-w-[26rem] text-[1.075rem] leading-relaxed text-paper/80">
-                Teu açougue de confiança na palma da mão. Monta teu pedido e a gente entrega na porta da tua casa.
+                Da picanha ao assado de tira, escolhe os cortes e monta teu pedido.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/produtos" className="btn btn-light">
@@ -85,7 +71,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="mt-7 text-sm text-paper/60">
-                Entrega em {site.city} por {formatBRL(site.deliveryFeeCents)} ou retirada a combinar.
+                Preços ilustrativos por quilo ou unidade
               </p>
             </div>
           </div>
@@ -144,7 +130,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Como pedir ─────────────────────────────────────── */}
-      <section id="como-pedir" aria-labelledby="como-pedir-titulo" className="scroll-mt-[var(--header-h)] py-20 md:py-28">
+      <section id="como-pedir" aria-labelledby="como-pedir-titulo" className="scrollpy-20 md:py-28">
         <div className="wrap">
           <h2 id="como-pedir-titulo" className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-none">
             Como pedir
@@ -161,16 +147,12 @@ export default function HomePage() {
 
           <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
             <p className="text-stone-dark">
-              Entrega em {site.city}: <span className="tabular font-semibold text-ink">{formatBRL(site.deliveryFeeCents)}</span> de taxa fixa.
-              Retirada a combinar.
+              Os preços são ilustrativos. Nenhum pedido será enviado ao açougue.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/produtos" className="btn btn-solid">
                 Ver os cortes
               </Link>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-                <WhatsAppIcon /> Falar no WhatsApp
-              </a>
             </div>
           </div>
         </div>

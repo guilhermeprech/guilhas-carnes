@@ -1,13 +1,41 @@
-# Guilhas Carnes & Assados
+# Guilhas Carnes & Assados · Portfolio demo
 
-Loja online de carnes — Next.js 16 (App Router) + Tailwind 4, hospedada na Vercel.
-Sem banco de dados: o catálogo é um arquivo JSON versionado no repositório.
+A responsive butcher shop storefront built with Next.js, React and TypeScript. Explore an interactive beef cut map, compare prices by weight and try the checkout in Brazilian Portuguese.
+
+> [!NOTE]
+> **Projeto demonstrativo de portfólio.** Os preços são ilustrativos. Nenhum pedido é enviado ao açougue e não há cobrança nem coleta de dados pessoais no checkout.
+
+[Portfolio](https://guilhermerech.com.br) · [LinkedIn](https://www.linkedin.com/in/guilherme-pasquali-rech-446a92355) · [Run locally](#run-locally)
+
+![Guilhas Carnes & Assados](public/images/og-image.jpg)
+
+## Try the demo
+
+1. Select a region on the beef cut map or search for **picanha** in the catalog.
+2. Open a product to see its price per kilogram, average weight and estimated price per piece.
+3. Add it to the cart, change the quantity and review the estimated total.
+4. Select **Continuar** and then **Concluir pedido**. The demo displays **“Seu pedido foi concluído!”** and clears the cart without sending an order or processing a payment.
+
+## How it works
+
+- **Catalog** — Search by product, brand or cut. Category filters and product pages use the same [local JSON catalog](data/products.json).
+- **Pricing** — A 900 g cut at R$ 118,30/kg has an estimated price of R$ 106,47. Products sold by unit use a fixed price.
+- **Cart** — Only product IDs and quantities are saved in browser local storage. Prices come from the catalog.
+- **Interface** — Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4, with local fonts and WebP photos.
+
+## Run locally
+
+Use Node.js 20.9 or later and npm. No database or payment credentials are required.
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # build de produção (valida o catálogo)
+npm ci
+npm run dev
 ```
+
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` to check the code and `npm run build` to validate the catalog and generate the production build.
+
+<details>
+<summary>Guia técnico em português · Como editar o catálogo</summary>
 
 ## Onde fica cada coisa
 
@@ -15,15 +43,15 @@ npm run build    # build de produção (valida o catálogo)
 | --- | --- |
 | Produtos | `data/products.json` |
 | Fotos dos produtos | `public/images/products/<id>.webp` |
-| WhatsApp, taxa de entrega, cidade, textos comerciais | `lib/site.ts` |
+| Identidade e URL da demo | `lib/site.ts` |
 | Leitura e validação do catálogo | `lib/products.ts` |
 | Mapa de cortes do boi (regiões e desenho) | `lib/cuts.ts`, `app/components/cut-map.tsx` |
-| Cálculo do pedido e mensagem do WhatsApp | `lib/order.ts` |
+| Cálculo do pedido | `lib/order.ts` |
 | Carrinho (localStorage, só id + quantidade) | `app/cart-context.tsx` |
 
 ## Editar o catálogo
 
-Cada produto em `data/products.json`:
+Exemplo de produto em `data/products.json`
 
 ```json
 {
@@ -58,8 +86,4 @@ Cada produto em `data/products.json`:
 
 O build falha com uma mensagem clara se algum campo estiver errado.
 
-## Migração do Supabase
-
-O catálogo e as fotos foram exportados do Supabase (tabela `products` e bucket `products`)
-e agora vivem no repositório. O site não depende mais do Supabase: as variáveis
-`NEXT_PUBLIC_SUPABASE_*` podem ser removidas da Vercel e o projeto Supabase pode ser desativado.
+</details>

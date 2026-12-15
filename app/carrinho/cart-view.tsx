@@ -6,7 +6,6 @@ import { QuantityStepper } from "../components/add-to-cart";
 import { ProductImage } from "../components/product-image";
 import { formatBRL, formatWeight } from "@/lib/format";
 import { hasWeightItems, lineTotalCents } from "@/lib/order";
-import { site } from "@/lib/site";
 
 export function CartView() {
   const { ready, lines, totalItems, subtotalCents, setQty, remove, clear } = useCart();
@@ -23,7 +22,7 @@ export function CartView() {
       ) : lines.length === 0 ? (
         <div className="border-t border-ink py-16">
           <p className="font-display text-3xl">Teu carrinho está vazio.</p>
-          <p className="mt-3 text-stone-dark">Escolha os cortes e volte aqui para enviar o pedido pelo WhatsApp.</p>
+          <p className="mt-3 text-stone-dark">Escolha os cortes e volte aqui para conferir o pedido.</p>
           <Link href="/produtos" className="btn btn-solid mt-8">
             Ver os cortes
           </Link>
@@ -85,8 +84,7 @@ export function CartView() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-stone-dark">
-                {weight && "O valor final depende do peso real de cada peça e é confirmado no WhatsApp. "}
-                Entrega em {site.city}: {formatBRL(site.deliveryFeeCents)}. Retirada a combinar.
+                Simulação sem cobrança ou entrega.
               </p>
               <Link href="/checkout" className="btn btn-solid mt-6 w-full">
                 Continuar
